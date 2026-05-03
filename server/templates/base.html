@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}VDDK Karar Arama{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a href="{{ url_for('index') }}" class="brand">
+        <span class="brand-mark">VDDK</span>
+        <span class="brand-name">Karar Arama</span>
+      </a>
+      <nav>
+        <a href="{{ url_for('index') }}">Arama</a>
+        <a href="https://karararama.danistay.gov.tr" target="_blank" rel="noopener">Resmî Kaynak</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">{% block content %}{% endblock %}</main>
+  <footer class="footer">
+    <div class="wrap">
+      <p>Vergi Dava Daireleri Kurulu kararları için bağımsız arama arayüzü.
+         Resmî metinler için <a href="https://karararama.danistay.gov.tr" target="_blank" rel="noopener">Danıştay Karar Arama</a>'yı esas alın.</p>
+    </div>
+  </footer>
+</body>
+</html>

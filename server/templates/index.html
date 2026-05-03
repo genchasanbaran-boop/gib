@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Vergi Dava Daireleri Kurulu Karar Arama</h1>
+  <p class="lede">Esas/karar numarası, tarih veya serbest metin ile VDDK kararlarını arayın.</p>
+</section>
+
+<form class="search" method="get" action="{{ url_for('index') }}">
+  <div class="row">
+    <label class="grow">
+      <span>Anahtar kelime</span>
+      <input type="search" name="q" value="{{ params.get('q','') }}"
+             placeholder="örn. transfer fiyatlandırması, KDV iadesi, örtülü kazanç" autofocus>
+    </label>
+  </div>
+  <div class="row grid-4">
+    <label><span>Esas yılı</span>
+      <input type="number" name="esas_yil" value="{{ params.get('esas_yil','') }}" min="1980" max="2100"></label>
+    <label><span>Esas no</span>
+      <input type="number" name="esas_no" value="{{ params.get('esas_no','') }}" min="1"></label>
+    <label><span>Karar yılı</span>
+      <input type="number" name="karar_yil" value="{{ params.get('karar_yil','') }}" min="1980" max="2100"></label>
+    <label><span>Karar no</span>
+      <input type="number" name="karar_no" value="{{ params.get('karar_no','') }}" min="1"></label>
+  </div>
+  <div class="row grid-3">
+    <label><span>Karar tarihi (başlangıç)</span>
+      <input type="date" name="tarih_baslangic" value="{{ params.get('tarih_baslangic','') }}"></label>
+    <label><span>Karar tarihi (bitiş)</span>
+      <input type="date" name="tarih_bitis" value="{{ params.get('tarih_bitis','') }}"></label>
+    <label><span>Mevzuat</span>
+      <input type="text" name="mevzuat" value="{{ params.get('mevzuat','') }}"
+             placeholder="örn. 213, VUK md. 359"></label>
+  </div>
+  <div class="row actions">
+    <label class="sort">
+      <span>Sıralama</span>
+      <select name="sort">
+        {% set s = params.get('sort','tarih_desc') %}
+        <option value="ilgi"       {% if s=='ilgi' %}selected{% endif %}>İlgiye göre</option>
+        <option value="tarih_desc" {% if s=='tarih_desc' %}selected{% endif %}>Tarih (yeni → eski)</option>
+        <option value="tarih_asc"  {% if s=='tarih_asc' %}selected{% endif %}>Tarih (eski → yeni)</option>
+        <option value="esas_desc"  {% if s=='esas_desc' %}selected{% endif %}>Esas no (büyük → küçük)</option>
+        <option value="esas_asc"   {% if s=='esas_asc' %}selected{% endif %}>Esas no (küçük → büyük)</option>
+        <option value="karar_desc" {% if s=='karar_desc' %}selected{% endif %}>Karar no (büyük → küçük)</option>
+        <option value="karar_asc"  {% if s=='karar_asc' %}selected{% endif %}>Karar no (küçük → büyük)</option>
+      </select>
+    </label>
+    <button type="submit" class="primary">Ara</button>
+    <a class="secondary" href="{{ url_for('index') }}">Temizle</a>
+  </div>
+</form>
+
+<section class="results">
+  <header class="results-head">
+    <h2>{{ total }} sonuç</h2>
+    {% if pages > 1 %}<span class="pageinfo">Sayfa {{ page }} / {{ pages }}</span>{% endif %}
+  </header>
+
+  {% if rows %}
+    <ul class="cards">
+      {% for r in rows %}
+        <li class="card">
+          <a class="card-title" href="{{ url_for('detail', decision_id=r.id) }}">
+            {{ r.konu or 'Başlıksız karar' }}
+          </a>
+          <div class="meta">
+            <span class="badge">VDDK</span>
+            {% if r.esas_yil and r.esas_no %}
+              <span>E. {{ r.esas_yil }}/{{ r.esas_no }}</span>
+            {% endif %}
+            {% if r.karar_yil and r.karar_no %}
+              <span>K. {{ r.karar_yil }}/{{ r.karar_no }}</span>
+            {% endif %}
+            <span>{{ r.karar_tarihi|tr_date }}</span>
+            {% if r.mevzuat %}<span class="mevzuat">{{ r.mevzuat }}</span>{% endif %}
+          </div>
+          {% if r.ozet %}<p class="ozet">{{ r.ozet }}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+
+    {% if pages > 1 %}
+      <nav class="pager">
+        {% set qs = [] %}
+        {% for k, v in params.items() %}{% if k != 'page' %}{% set _ = qs.append(k ~ '=' ~ v) %}{% endif %}{% endfor %}
+        {% set qstr = '&'.join(qs) %}
+        {% if page > 1 %}
+          <a href="?{{ qstr }}&page={{ page - 1 }}">‹ Önceki</a>
+        {% endif %}
+        <span>Sayfa {{ page }} / {{ pages }}</span>
+        {% if page < pages %}
+          <a href="?{{ qstr }}&page={{ page + 1 }}">Sonraki ›</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <p class="empty">Aramanıza uygun karar bulunamadı. Filtreleri genişletmeyi deneyin
+       veya scraper'ı çalıştırarak veritabanını besleyin.</p>
+  {% endif %}
+</section>
+{% endblock %}

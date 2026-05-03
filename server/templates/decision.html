@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}
+  {% if d.esas_yil %}E. {{ d.esas_yil }}/{{ d.esas_no }}{% endif %}
+  {% if d.karar_yil %}K. {{ d.karar_yil }}/{{ d.karar_no }}{% endif %}
+  · VDDK
+{% endblock %}
+{% block content %}
+<article class="decision">
+  <a class="back" href="javascript:history.back()">← Sonuçlara dön</a>
+
+  <header class="decision-head">
+    <span class="badge">{{ d.daire }}</span>
+    <h1>{{ d.konu or 'Başlıksız karar' }}</h1>
+    <dl class="kv">
+      {% if d.esas_yil and d.esas_no %}
+        <dt>Esas</dt><dd>{{ d.esas_yil }}/{{ d.esas_no }}</dd>
+      {% endif %}
+      {% if d.karar_yil and d.karar_no %}
+        <dt>Karar</dt><dd>{{ d.karar_yil }}/{{ d.karar_no }}</dd>
+      {% endif %}
+      <dt>Karar tarihi</dt><dd>{{ d.karar_tarihi|tr_date }}</dd>
+      {% if d.mevzuat %}<dt>Mevzuat</dt><dd>{{ d.mevzuat }}</dd>{% endif %}
+      {% if d.kaynak_url %}
+        <dt>Kaynak</dt>
+        <dd><a href="{{ d.kaynak_url }}" target="_blank" rel="noopener">Resmî karar metni</a></dd>
+      {% endif %}
+    </dl>
+  </header>
+
+  {% if d.ozet %}
+    <section>
+      <h2>Özet</h2>
+      <p class="ozet">{{ d.ozet }}</p>
+    </section>
+  {% endif %}
+
+  {% if d.metin %}
+    <section>
+      <h2>Karar Metni</h2>
+      <div class="metin">{{ d.metin }}</div>
+    </section>
+  {% endif %}
+</article>
+{% endblock %}
