@@ -1,0 +1,48 @@
+# ─── API Anahtarları & Gizli Dosyalar ────────────────────────────────────────
+.env
+*.key
+*.pem
+secrets.json
+
+# ─── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# ─── Sanal Ortam ─────────────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ─── Büyük Veri Dosyaları (18k+ özelge CSV & TXT) ───────────────────────────
+output/
+*.pkl
+*.csv
+*.sqlite
+*.db
+*.jsonl
+
+# ─── Streamlit ───────────────────────────────────────────────────────────────
+.streamlit/secrets.toml
+
+# ─── IDE / OS ────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Log & Geçici Dosyalar ───────────────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+gecici_*
+
+# ─── Selenium Webdriver ──────────────────────────────────────────────────────
+chromedriver*
+geckodriver*

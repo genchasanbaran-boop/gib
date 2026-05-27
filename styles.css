@@ -1,0 +1,460 @@
+/* ── GENÇ-ÖZELGE Premium Design System ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif !important;
+    background: #07070c !important;
+    color: #f1f5f9 !important;
+}
+#MainMenu, footer, [data-testid="stHeader"] { visibility: hidden; }
+.block-container { padding: 1rem 1.2rem 0 1.2rem !important; max-width: 100% !important; }
+
+/* ── SİDEBAR ── */
+[data-testid="stSidebar"] {
+    background: rgba(12, 12, 22, 0.95) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.6) !important;
+    /* transform: none kaldırıldı — Streamlit'in açma/kapama animasyonunu kırıyordu */
+    min-width: 280px !important;
+}
+/* Sidebar aç/kapa butonu: position ve z-index hiyerarşisi düzgün zincir */
+[data-testid="collapsedControl"] {
+    visibility: visible !important;
+    display: flex !important;
+    position: relative !important;          /* z-index'in çalışması için static olmamalı */
+    z-index: 999 !important;
+}
+[data-testid="stSidebar"] [data-testid="stSidebarHeader"] { visibility: visible !important; }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: #a0aec0 !important; }
+
+/* Sidebar kapatma butonu (X / «) mobilde erişilebilir olsun */
+[data-testid="stSidebar"] button[kind="header"] ,
+[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] {
+    min-width: 48px !important;
+    min-height: 48px !important;             /* Touch target ≥ 48px */
+    pointer-events: auto !important;         /* Dokunma bloke edilmesin */
+    z-index: 10 !important;
+    position: relative !important;
+}
+
+.logo-section { padding: 16px 0 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 20px; }
+.logo-row { display:flex; flex-direction:column; gap:0; }
+.logo-text {
+    font-size:1.9rem; font-weight:900;
+    background: linear-gradient(135deg, #ffffff 0%, #d4b24f 50%, #b39237 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing:0.08em; line-height:1.1; text-transform:uppercase;
+    font-family:'Outfit', sans-serif;
+}
+.logo-sub { font-size:0.72rem; color:#8a99ad; letter-spacing:0.18em; text-transform:uppercase; margin-top:6px; font-weight:700; }
+
+.nav-item-main {
+    display:flex; align-items:center; gap:10px;
+    padding:12px 14px; border-radius:10px;
+    font-size:0.92rem; font-weight:600; color:#e2e8f0; margin-bottom:6px;
+    font-family:'Outfit', sans-serif;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-item-main.open { background: rgba(59, 82, 160, 0.2); border-left: 4px solid #d4b24f; color:#ffffff; }
+.nav-sub-list { padding-left:18px; margin-bottom:10px; }
+.nav-sub-item { padding:8px 14px; border-radius:8px; font-size:0.84rem; color:#a0aec0; margin-bottom:3px; transition: all 0.2s; }
+.nav-sub-item.active { background: rgba(212, 178, 79, 0.15); color:#fef08a; font-weight:700; border-left: 2px solid #d4b24f; }
+.nav-bottom-item {
+    display:flex; align-items:center; gap:10px;
+    padding:10px 14px; border-radius:10px; font-size:0.88rem; color:#a0aec0; transition: all 0.2s;
+}
+.nav-bottom-item:hover { color: #ffffff; background: rgba(255, 255, 255, 0.05); }
+.nav-bottom-badge {
+    margin-left:auto; background: rgba(212, 178, 79, 0.15); color:#fef08a;
+    font-size:0.7rem; font-weight:700; padding:3px 10px; border-radius:12px;
+    border: 1px solid rgba(212, 178, 79, 0.25);
+}
+.nav-divider { border:none; border-top:1px solid rgba(255, 255, 255, 0.08); margin:16px 0; }
+.user-row { display:flex; align-items:center; gap:12px; padding:16px 6px 6px; }
+.user-av {
+    width:36px; height:36px;
+    background:linear-gradient(135deg,#3b52a0,#7c3aed);
+    border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-size:0.85rem; font-weight:700; color:#ffffff; flex-shrink:0;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+}
+.user-name  { font-size:0.86rem; font-weight:700; color:#e2e8f0; line-height:1.2; font-family:'Outfit', sans-serif; }
+.user-email { font-size:0.75rem; color:#718096; line-height:1.2; }
+
+/* ── DETAILS / EXPANDERS ── */
+details > summary {
+    background: rgba(25, 25, 45, 0.4) !important; color:#e2e8f0 !important;
+    border-radius:10px !important; padding:12px 16px !important; font-size:0.88rem !important;
+    border:1px solid rgba(255, 255, 255, 0.06) !important; list-style:none;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease-in-out;
+}
+details > summary:hover { border-color: rgba(212, 178, 79, 0.4) !important; background: rgba(30, 30, 55, 0.5) !important; }
+details[open] > summary { border-radius:10px 10px 0 0 !important; border-bottom: none !important; }
+details > div { background: rgba(12, 12, 22, 0.6) !important; border:1px solid rgba(255, 255, 255, 0.06) !important; border-top:none !important; border-radius:0 0 10px 10px !important; }
+
+/* ── TOOLBAR ── */
+.toolbar-row {
+    display:flex; align-items:center; gap:12px;
+    padding:0 0 18px; border-bottom:1px solid rgba(255, 255, 255, 0.08); margin-bottom:20px;
+}
+.tpill {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:8px 16px; border:1px solid rgba(255, 255, 255, 0.06); border-radius:24px;
+    font-size:0.86rem; font-weight:600; color:#a0aec0; white-space:nowrap;
+    background: rgba(255, 255, 255, 0.03);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.tpill:hover { border-color: rgba(212, 178, 79, 0.4); color: #ffffff; background: rgba(255, 255, 255, 0.06); }
+.tpill.active { border-color:rgba(212, 178, 79, 0.5); color:#fef08a; background:rgba(212, 178, 79, 0.15); }
+.tstatus { margin-left:auto; width:12px; height:12px; border-radius:50%; background:#4a5568; flex-shrink:0; box-shadow: 0 0 6px rgba(0,0,0,0.5); }
+.tstatus.on { background:#10b981; box-shadow: 0 0 12px rgba(16, 185, 129, 0.8); }
+
+/* ── TEXTAREA / INPUTS ── */
+.stTextArea > div > div > textarea {
+    background: rgba(12, 12, 22, 0.7) !important; color:#ffffff !important;
+    border:1px solid rgba(255, 255, 255, 0.08) !important; border-radius:14px !important;
+    font-size:0.94rem !important; line-height:1.8 !important; padding:16px 20px !important;
+    backdrop-filter: blur(4px);
+    transition: all 0.25s ease;
+}
+.stTextArea > div > div > textarea:focus {
+    border-color: rgba(212, 178, 79, 0.5) !important;
+    box-shadow: 0 0 0 2px rgba(212, 178, 79, 0.2) !important;
+    background: rgba(18, 18, 32, 0.8) !important;
+}
+.stTextArea > div > div > textarea::placeholder { color:#4a5568 !important; font-weight: 500; }
+.stTextArea label { display:none !important; }
+
+.stTextInput > div > div > input {
+    background: rgba(12, 12, 22, 0.7) !important; color:#ffffff !important;
+    border:1px solid rgba(255, 255, 255, 0.08) !important; border-radius:10px !important;
+    font-size:0.9rem !important; padding:10px 16px !important;
+    transition: all 0.25s ease;
+}
+.stTextInput > div > div > input:focus {
+    border-color: rgba(212, 178, 79, 0.5) !important;
+    box-shadow: 0 0 0 2px rgba(212, 178, 79, 0.2) !important;
+    background: rgba(18, 18, 32, 0.8) !important;
+}
+.stTextInput > div > div > input::placeholder { color:#4a5568 !important; font-weight: 500; }
+.stTextInput label { display:none !important; }
+
+/* ── BUTTONS ── */
+div[data-testid="stButton"] > button {
+    background: rgba(25, 25, 45, 0.5) !important; color:#e2e8f0 !important;
+    border:1px solid rgba(255, 255, 255, 0.06) !important; border-radius:10px !important;
+    padding:8px 16px !important; font-size:0.86rem !important; font-weight:600 !important;
+    width:100% !important; transition:all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important; margin-top:6px !important;
+}
+div[data-testid="stButton"] > button:hover {
+    background: rgba(212, 178, 79, 0.15) !important; color:#fef08a !important;
+    border-color: rgba(212, 178, 79, 0.4) !important;
+    box-shadow: 0 4px 15px rgba(212, 178, 79, 0.15) !important;
+    transform: translateY(-1px);
+}
+
+/* ── RESULT CARDS (Premium Glassmorphism) ── */
+.rcard {
+    background: rgba(20, 20, 35, 0.5) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 12px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.rcard:hover {
+    transform: translateY(-3px);
+    border-color: rgba(212, 178, 79, 0.4) !important;
+    box-shadow: 0 12px 28px rgba(212, 178, 79, 0.12) !important;
+    background: rgba(28, 28, 48, 0.6) !important;
+}
+.rcard.sel {
+    border-color: rgba(212, 178, 79, 0.6) !important;
+    background: rgba(28, 28, 48, 0.75) !important;
+    box-shadow: 0 8px 30px rgba(212, 178, 79, 0.2) !important;
+}
+.rcard-title { font-size:0.92rem; font-weight:700; color:#ffffff; line-height:1.5; margin-bottom:8px; font-family:'Outfit', sans-serif; }
+.rcard-title mark { background: rgba(212, 178, 79, 0.22); color:#fef08a; padding:2px 4px; border-radius:4px; font-weight: 600; }
+.rcard-meta { font-size:0.78rem; color:#718096; display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom: 6px; }
+.rcard-konu {
+    font-size:0.84rem; color:#cbd5e1; background: rgba(12, 12, 22, 0.5);
+    padding:10px 14px; border-radius:10px; border-left:3px solid #d4b24f;
+    margin-top:10px; line-height:1.65;
+}
+.rcard-konu mark { background: rgba(212, 178, 79, 0.18); color:#fef08a; padding:2px 4px; border-radius:4px; font-weight: 500; }
+.rank-dot {
+    display:inline-flex; align-items:center; justify-content:center;
+    background: rgba(212, 178, 79, 0.15); color:#fef08a; width:24px; height:24px;
+    border-radius:8px; font-size:0.72rem; font-weight:800; margin-right:10px; flex-shrink:0;
+    border: 1px solid rgba(212, 178, 79, 0.2);
+}
+.score-pill {
+    background: rgba(212, 178, 79, 0.15); color:#fef08a; font-size:0.68rem; font-weight:700;
+    padding:2px 10px; border-radius:12px; border: 1px solid rgba(212, 178, 79, 0.25);
+}
+.cnt { font-size:0.82rem; color:#718096; margin:10px 0 8px 2px; font-weight:600; }
+
+/* ── DETAIL PANEL ── */
+.det-header {
+    border-bottom:1px solid rgba(255, 255, 255, 0.08); padding-bottom:18px; margin-bottom:18px;
+}
+.det-badge {
+    display:inline-block; background: rgba(124, 58, 237, 0.18); color:#d6bcfa;
+    font-size:0.74rem; font-weight:700; padding:4px 12px; border-radius:8px; letter-spacing:0.08em;
+    border: 1px solid rgba(124, 58, 237, 0.25);
+}
+.det-title { font-size:1.2rem; font-weight:800; color:#ffffff; margin:14px 0 10px; line-height:1.5; font-family:'Outfit', sans-serif; }
+.det-meta { display:flex; gap:18px; flex-wrap:wrap; font-size:0.84rem; color:#718096; }
+.konu-box {
+    background: rgba(20, 20, 35, 0.5); border: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 4px solid #d4b24f;
+    border-radius:10px; padding:14px 18px; margin:14px 0 18px;
+    font-size:0.92rem; color:#e2e8f0; line-height:1.7;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+}
+.body-container {
+    background: rgba(12, 12, 22, 0.6) !important; border-radius:14px; padding:24px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+}
+.body-text {
+    color:#e2e8f0 !important; font-size:0.96rem; line-height:1.95;
+    white-space:pre-wrap; font-family:'Inter', sans-serif; text-align:justify;
+}
+.body-text mark { background: rgba(212, 178, 79, 0.22); color:#fef08a; padding:2px 4px; border-radius:4px; font-weight: 500; }
+
+.section-card {
+    background: rgba(15, 15, 27, 0.5); border-radius:14px; padding:18px 22px;
+    margin-bottom:16px; border: 1px solid rgba(255, 255, 255, 0.05); border-left:4px solid;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+}
+.section-talep   { border-left-color:#3182ce; }
+.section-mevzuat { border-left-color:#d4b24f; }
+.section-sonuc   { border-left-color:#38a169; }
+.section-header { font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:14px; font-family:'Outfit', sans-serif; }
+.section-talep   .section-header { color:#63b3ed; }
+.section-mevzuat .section-header { color:#e5c158; }
+.section-sonuc   .section-header { color:#48bb78; }
+.section-body { font-family:'Inter', sans-serif; font-size:0.94rem; line-height:1.95; color:#e2e8f0; white-space:pre-wrap; text-align:justify; }
+.section-body mark { background: rgba(212, 178, 79, 0.2); color:#fef08a; padding:2px 4px; border-radius:4px; font-weight: 500; }
+
+.ai-summary-box {
+    background: rgba(26, 20, 44, 0.5); border: 1px solid rgba(192, 132, 252, 0.25);
+    border-radius:14px; padding:20px 24px; margin-bottom:18px;
+    box-shadow: 0 4px 24px rgba(124, 58, 237, 0.12);
+}
+.ai-summary-header { font-size:0.82rem; font-weight:800; color:#d6bcfa; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:14px; font-family:'Outfit', sans-serif; }
+.ai-row { font-size:0.92rem; line-height:1.8; color:#e2e8f0; margin-bottom:10px; }
+.ai-row b { color:#d6bcfa; }
+
+.empty-state { display:flex; flex-direction:column; align-items:center; justify-content:center; height:60vh; color:#4a5568; text-align:center; }
+.saved-card {
+    background: rgba(20, 20, 35, 0.5); border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius:12px; padding:14px 18px; margin-bottom:14px;
+}
+.saved-title { font-size:0.9rem; font-weight:700; color:#e2e8f0; font-family:'Outfit', sans-serif; }
+.saved-meta  { font-size:0.78rem; color:#718096; margin-top:6px; }
+
+/* ── TABS ── */
+.stTabs [data-baseweb="tab-list"] { gap:6px; border-bottom:1px solid rgba(255, 255, 255, 0.08) !important; background:transparent !important; }
+.stTabs [data-baseweb="tab"] {
+    font-size:0.88rem !important; font-weight:600 !important; color:#718096 !important;
+    padding:10px 20px !important; border-radius:8px 8px 0 0 !important; border:none !important;
+    background:transparent !important; transition: all 0.2s ease-in-out;
+}
+.stTabs [data-baseweb="tab"]:hover { color:#a0aec0 !important; }
+.stTabs [aria-selected="true"] {
+    color:#fef08a !important; font-weight:800 !important;
+    background: rgba(212, 178, 79, 0.15) !important;
+    border-bottom:3px solid #d4b24f !important;
+}
+[data-testid="stTabPanel"] { background:transparent !important; padding-top: 16px !important; }
+
+/* ── SELECTBOX & SLIDERS ── */
+.stSelectbox > div > div { background: rgba(12, 12, 22, 0.7) !important; border-color: rgba(255, 255, 255, 0.08) !important; color:#e2e8f0 !important; }
+.stSelectbox label { color:#718096 !important; font-size:0.86rem !important; font-weight:700; margin-bottom:6px; }
+.stSlider > div { color:#a0aec0 !important; }
+hr { border-color: rgba(255, 255, 255, 0.08) !important; }
+.stAlert { background: rgba(25, 25, 45, 0.5) !important; border-color: rgba(255, 255, 255, 0.08) !important; }
+.stProgress > div > div { background: linear-gradient(90deg, #d4b24f, #7c3aed) !important; }
+.stSpinner > div { border-top-color:#d4b24f !important; }
+
+/* ── SEARCH ANALYTICS CARD ── */
+.analytics-card {
+    background: rgba(20, 20, 35, 0.45) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 14px; padding: 16px 20px; margin: 12px 0 18px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    border-left: 4px solid #d4b24f !important;
+}
+.analytics-title {
+    font-size: 0.92rem; font-weight: 800; color: #ffffff;
+    margin-bottom: 14px; font-family: 'Outfit', sans-serif;
+    display: flex; align-items: center; gap: 10px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+}
+.analytics-section {
+    margin-bottom: 10px;
+}
+.analytics-label {
+    font-size: 0.8rem; color: #a0aec0; margin-bottom: 6px;
+    display: flex; justify-content: space-between; font-weight: 600;
+}
+.analytics-bar-bg {
+    background: rgba(255, 255, 255, 0.04); height: 8px; border-radius: 4px;
+    overflow: hidden; width: 100%; display: flex;
+}
+.analytics-bar-fill {
+    height: 100%; transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.analytics-trend-badge {
+    display: inline-block; background: rgba(212, 178, 79, 0.15); color: #fef08a;
+    font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 6px;
+    border: 1px solid rgba(212, 178, 79, 0.25);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   MOBİL UYUMLULUK — Responsive Breakpoints
+   Düzeltilen kök sorunlar:
+     1. Sidebar kapanmama: transform: none sidebar toggle'ı kırıyordu;
+        Streamlit'in kendi transform animasyonuna dokunmuyoruz.
+     2. Buton dikey yazılma: st.columns dar ekranda sütun genişliği
+        yetersiz kalınca kelimeler dikey kırılıyordu → white-space:nowrap
+        + overflow-x:auto + min-height:48px (touch target).
+     3. 100vh sorunu: iOS Safari adres çubuğu 100vh'yi şişirir →
+        100dvh (dynamic viewport height) kullanıyoruz, fallback olarak
+        -webkit-fill-available.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+
+    /* ── SIDEBAR ──────────────────────────────────────────────────────────
+       Kök neden: Streamlit sidebar position:fixed + transform ile
+       açılıp kapanıyor. Bizim transform:none kuralı bunu bloke ediyordu.
+       Çözüm: transform'a dokunmuyoruz, sadece boyut + z-index + dvh. */
+    [data-testid="stSidebar"] {
+        min-width: 0 !important;
+        width: 82vw !important;
+        max-width: 320px !important;
+        /* Yığınlama bağlamı: sidebar > backdrop > content
+           Sidebar z-index Streamlit'in kendi değerini korusun,
+           sadece content'in üzerinde olmasını garanti ediyoruz */
+        z-index: 999 !important;
+        /* 100vh yerine dvh: iOS adres çubuğu yüksekliğini hesaplar */
+        height: 100dvh !important;
+        height: -webkit-fill-available !important;  /* Safari fallback */
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* Sidebar açma/kapama butonu — her zaman erişilebilir */
+    [data-testid="collapsedControl"] {
+        visibility: visible !important;
+        display: flex !important;
+        z-index: 1000 !important;               /* sidebar(999) + 1 */
+        position: fixed !important;
+        top: 6px !important;
+        left: 6px !important;
+        min-width: 48px !important;
+        min-height: 48px !important;             /* Touch target ≥ 48px */
+        pointer-events: auto !important;
+    }
+
+    /* ── İÇERİK ALANI ─────────────────────────────────────────────────── */
+    .block-container {
+        padding: 0.5rem 0.5rem 0 0.5rem !important;
+    }
+
+    /* ── BUTON ÇUBUĞU (st.columns) ────────────────────────────────────────
+       Kök neden: 4 sütun dar ekranda her sütuna ~80px düşüyor,
+       buton metni kırılıp dikey diziliyor.
+       Çözüm: Streamlit column container'ına flex-wrap + gap uyguluyoruz,
+       her buton white-space:nowrap + min-height:48px alıyor. */
+    [data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap !important;
+        gap: 6px 4px !important;
+    }
+    /* Her sütun mobilde minimum genişlik alsın — tek harflik kırılma olmasın */
+    [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+    }
+
+    /* Butonlar: nowrap + dokunma hedefi ≥ 48px + kompakt font */
+    div[data-testid="stButton"] > button {
+        white-space: nowrap !important;          /* Dikey kırılmayı engeller */
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        min-height: 48px !important;             /* Touch target */
+        padding: 8px 10px !important;
+        font-size: 0.78rem !important;
+        line-height: 1.2 !important;
+    }
+
+    /* ── TEXTAREA ─────────────────────────────────────────────────────── */
+    .stTextArea > div > div > textarea {
+        min-height: 70px !important;
+        padding: 10px 14px !important;
+        font-size: 0.88rem !important;
+        border-radius: 10px !important;
+    }
+
+    /* ── SONUÇ KARTLARI ──────────────────────────────────────────────── */
+    .rcard { padding: 12px 14px; margin-bottom: 8px; border-radius: 10px; }
+    .rcard-title { font-size: 0.84rem; }
+    .rcard-meta  { font-size: 0.72rem; gap: 6px; }
+    .rcard-konu  { font-size: 0.78rem; padding: 8px 10px; border-radius: 8px; }
+
+    /* ── TOOLBAR PİLLER ──────────────────────────────────────────────── */
+    .toolbar-row {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        overflow-x: auto !important;             /* Taşarsa yatay scroll */
+        -webkit-overflow-scrolling: touch !important;
+    }
+    .tpill {
+        font-size: 0.76rem;
+        padding: 6px 10px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    /* ── DETAY PANELİ ────────────────────────────────────────────────── */
+    .body-container { padding: 14px 16px; border-radius: 10px; }
+    .body-text { font-size: 0.88rem; line-height: 1.7; }
+    .det-title { font-size: 1.05rem; }
+    .det-meta  { font-size: 0.78rem; gap: 10px; }
+
+    /* ── AI ÖZET KUTUSU ──────────────────────────────────────────────── */
+    .ai-summary-box { padding: 14px 16px; }
+
+    /* ── SEÇİLEN KART GENİŞ EKRAN DETAYPANELİ → tam genişlik ──────── */
+    .section-card { padding: 12px 14px; }
+}
+
+/* ── ÇOK DAR EKRANLAR (≤ 480px, küçük telefonlar) ─────────────────────── */
+@media (max-width: 480px) {
+    [data-testid="stSidebar"] {
+        width: 100vw !important;
+        max-width: 100vw !important;
+    }
+    .logo-text { font-size: 1.4rem; }
+    .det-title { font-size: 0.95rem; }
+
+    /* Buton çubuğu: 2×2 grid'e düş */
+    [data-testid="stHorizontalBlock"] {
+        display: flex !important;
+        flex-wrap: wrap !important;
+    }
+    [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+        flex: 1 1 45% !important;               /* 2 sütun × 2 satır */
+        max-width: 50% !important;
+    }
+}
