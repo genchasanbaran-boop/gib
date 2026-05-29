@@ -44,28 +44,6 @@ code{font-family:var(--font-mono)}
 .sb-logo-t em{color:var(--gold);font-style:normal}
 .sb-logo-sub{font-size:9.5px;font-weight:500;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;padding-top:4px}
 
-.sb-section{padding:14px 14px 10px;border-bottom:1px solid rgba(255,255,255,.07)}
-.sb-section-label{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.38);margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.derin-cards{display:flex;gap:6px}
-.derin-card{flex:1;padding:10px 8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);cursor:pointer;text-align:center;transition:background .15s,border-color .15s}
-.derin-card:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.18)}
-.derin-card.on{background:rgba(184,134,11,.18);border-color:rgba(184,134,11,.5)}
-.derin-card-icon{font-size:20px;margin-bottom:4px}
-.derin-card-label{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.8);line-height:1.2}
-.derin-card.on .derin-card-label{color:var(--gold)}
-
-.sb-nav{flex:1;overflow-y:auto;padding:8px 0}
-.sb-nav-group-head{display:flex;align-items:center;gap:7px;padding:8px 16px 6px;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.38);margin-top:6px}
-.sb-nav-item{display:flex;align-items:center;gap:9px;padding:9px 14px 9px 24px;border:0;background:transparent;color:rgba(255,255,255,.65);font-size:12.5px;font-weight:500;width:100%;text-align:left;border-radius:0;transition:background .12s,color .12s;position:relative}
-.sb-nav-item:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.9)}
-.sb-nav-item.on{background:rgba(255,255,255,.1);color:#fff}
-.sb-nav-item.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);border-radius:0 2px 2px 0}
-.sb-nav-badge{margin-left:auto;font-size:9.5px;padding:1px 6px;background:rgba(184,134,11,.25);color:var(--gold);border-radius:999px;font-weight:700}
-
-.sb-quick{padding:10px 12px 14px;border-top:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:5px}
-.sb-qbtn{display:flex;align-items:center;gap:8px;padding:9px 12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);color:rgba(255,255,255,.7);font-size:12px;font-weight:500;width:100%;text-align:left;transition:background .13s,color .13s}
-.sb-qbtn:hover{background:rgba(255,255,255,.11);color:#fff}
-
 /* ══ MAIN ════════════════════════════════════════════════════════════════════ */
 .main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
 
@@ -89,113 +67,45 @@ code{font-family:var(--font-mono)}
 /* ── HOME ──────────────────────────────────────────────────────────────── */
 .home{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px 80px;text-align:center}
 .home-hero{max-width:600px;width:100%}
-.home-eyebrow{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:6px}
-.home-eyebrow::before,.home-eyebrow::after{content:"";flex:1;max-width:40px;height:1px;background:var(--line2)}
 .home-title{font-family:var(--font-serif);font-size:32px;font-weight:700;color:var(--ink);line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
 .home-title em{color:var(--navy);font-style:normal}
 .home-sub{font-size:14px;color:var(--ink3);margin-bottom:32px;line-height:1.5}
 
 .search-box{display:flex;border:2px solid var(--navy);border-radius:var(--r2);background:var(--surface);overflow:hidden;box-shadow:var(--sh-lg);margin-bottom:16px}
-.search-box-inner{flex:1;display:flex;align-items:center;padding:0 16px;gap:10px}
-.search-box input{flex:1;border:0;outline:0;background:transparent;font-size:15px;padding:16px 0;color:var(--ink)}
+.search-box input{flex:1;border:0;outline:0;background:transparent;font-size:15px;padding:16px;color:var(--ink)}
 .search-box input::placeholder{color:var(--ink3)}
-.search-box-meta{display:flex;flex-direction:column;align-items:flex-end;padding:10px 14px;gap:4px;border-left:1px solid var(--line)}
-.search-engine-badge{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--navy);color:#fff;text-transform:uppercase;letter-spacing:.06em}
-.search-engine-badge.bm25{background:var(--gold);color:#fff}
 .search-box-btn{padding:0 24px;background:var(--navy);color:#fff;border:0;font-size:13.5px;font-weight:600;letter-spacing:.01em;display:flex;align-items:center;gap:8px;transition:background .13s}
 .search-box-btn:hover{background:var(--navy2)}
-
-.search-hints{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink3)}
-.search-hint-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;background:var(--surface);border:1px solid var(--line2);border-radius:999px;color:var(--ink2);font-size:11.5px;cursor:pointer}
-.search-hint-pill:hover{border-color:var(--navy);color:var(--navy)}
-
-.home-cats{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:640px;width:100%}
-.cat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 14px;text-align:left;cursor:pointer;transition:border-color .13s,transform .13s,box-shadow .13s}
-.cat-card:hover{border-color:var(--navy);transform:translateY(-2px);box-shadow:var(--sh)}
-.cat-card-icon{width:32px;height:32px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
-.cat-card-label{font-size:12px;font-weight:600;color:var(--ink);line-height:1.3}
-.cat-card-count{font-size:10.5px;color:var(--ink3);margin-top:2px}
 
 /* ── RESULTS ──────────────────────────────────────────────────────────── */
 .results{flex:1;display:flex;flex-direction:column;min-height:0}
 .results-bar{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--surface2);border-bottom:1px solid var(--line3);flex-shrink:0;flex-wrap:wrap}
-.results-bar-q{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
-.results-q-input{flex:1;max-width:480px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line2);border-radius:var(--r);padding:7px 12px}
-.results-q-input input{flex:1;border:0;outline:0;background:transparent;font-size:13px;color:var(--ink)}
-.results-q-input:focus-within{border-color:var(--navy)}
 .results-count{font-size:12px;color:var(--ink3);white-space:nowrap}
 .results-count strong{color:var(--ink);font-weight:600}
-.results-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
-.rb-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid var(--line2);background:var(--surface);border-radius:var(--r);font-size:11.5px;color:var(--ink2);transition:all .12s}
-.rb-btn:hover{background:var(--hover);color:var(--ink)}
 
 .rlist{flex:1;overflow-y:auto}
 .ritem{display:grid;grid-template-columns:auto 1fr auto;gap:0;border-bottom:1px solid var(--line3);cursor:pointer;transition:background .1s;background:var(--surface)}
 .ritem:hover{background:var(--hover)}
 .ritem.active{background:var(--sel);box-shadow:inset 3px 0 0 var(--navy)}
-.ritem-left{padding:14px 0 14px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;width:52px}
-.ritem-rank{font-family:var(--font-mono);font-size:10px;color:var(--ink3);font-variant-numeric:tabular-nums}
-.ritem-score{font-size:9.5px;padding:2px 5px;background:var(--line3);color:var(--ink3);border-radius:2px;font-family:var(--font-mono)}
 .ritem-body{padding:14px 12px 14px 0}
-.ritem-meta{display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap}
-.ritem-badge{font-size:10px;font-weight:700;padding:1px 7px;border-radius:2px;text-transform:uppercase;letter-spacing:.03em;border:1px solid}
+.ritem-badge{font-size:10px;font-weight:700;padding:1px 7px;border-radius:2px;text-transform:uppercase;letter-spacing:.03em;border:1px solid;display:inline-block;margin-right:8px}
 .badge-ozelge{background:#eef4fb;color:#1e4b87;border-color:#c8d8ed}
 .badge-danistay{background:#f0e9f7;color:#5a2d8a;border-color:#d8c8e8}
 .badge-mevzuat{background:#e8f4ec;color:#1d6f3a;border-color:#c4dfcc}
 .badge-akademik{background:#fbecde;color:#8a4318;border-color:#e8d2b4}
-.ritem-date{font-size:11px;color:var(--ink3)}
-.ritem-source{font-size:11px;color:var(--ink3)}
-.ritem-title{font-weight:600;font-size:13.5px;color:var(--ink);line-height:1.35;margin-bottom:5px;text-wrap:pretty}
-.ritem-snippet{font-size:12px;color:var(--ink2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
+.ritem-title{font-weight:600;font-size:13.5px;color:var(--ink);line-height:1.35;margin-bottom:5px}
+.ritem-snippet{font-size:12px;color:var(--ink2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ritem-snippet mark{background:rgba(184,134,11,.2);color:var(--ink);border-radius:2px}
-.ritem-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
-.ritem-tag{font-size:10.5px;padding:1px 6px;background:var(--line3);color:var(--ink2);border-radius:2px}
-.ritem-right{padding:14px 14px 14px 0;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-.ibtn{width:28px;height:28px;border:0;background:transparent;color:var(--ink3);border-radius:3px;display:flex;align-items:center;justify-content:center;transition:background .1s,color .1s}
-.ibtn:hover{background:var(--hover);color:var(--navy)}
-.ibtn.on{color:var(--gold)}
 
 /* ── DETAIL PANEL ─────────────────────────────────────────────────────── */
 .detail-panel{width:480px;flex-shrink:0;background:var(--surface);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
-.dp-toolbar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface2);flex-shrink:0;flex-wrap:wrap}
-.dp-back{display:flex;align-items:center;gap:5px;padding:5px 8px;border:0;background:transparent;color:var(--ink2);font-size:12px;border-radius:var(--r)}
-.dp-back:hover{background:var(--hover);color:var(--navy)}
-.dp-acts{display:flex;gap:4px;margin-left:auto}
-.dpbtn{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);font-size:11.5px;border-radius:var(--r)}
-.dpbtn:hover{background:var(--hover);color:var(--navy)}
-.dpbtn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
-.dpbtn.primary:hover{background:var(--navy2)}
-
 .dp-scroll{flex:1;overflow-y:auto;padding:24px 26px 48px}
-.dp-dmeta{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink3);margin-bottom:12px;flex-wrap:wrap}
-.dp-title{font-family:var(--font-serif);font-size:22px;font-weight:700;color:var(--ink);line-height:1.25;letter-spacing:-.01em;margin-bottom:14px;text-wrap:pretty}
-.dp-no{display:inline-flex;align-items:center;gap:8px;padding:5px 9px;background:var(--surface2);border:1px solid var(--line);border-radius:var(--r);font-size:11px;margin-bottom:14px}
-.dp-no code{font-size:11px}
-.dp-mev{padding:10px 12px;margin-bottom:20px;background:var(--surface2);border-left:3px solid var(--gold);border-radius:0 var(--r) var(--r) 0}
-.dp-mev-lbl{font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--ink3);margin-bottom:5px}
-.dp-mev-items{display:flex;flex-wrap:wrap;gap:5px}
-.mev-pill{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-mono);font-size:10.5px;padding:2px 8px;border-radius:2px;background:var(--surface);border:1px solid var(--line2);color:var(--navy);text-decoration:none}
-.mev-pill:hover{background:var(--sel);border-color:var(--navy)}
+.dp-title{font-family:var(--font-serif);font-size:22px;font-weight:700;color:var(--ink);line-height:1.25;letter-spacing:-.01em;margin-bottom:14px}
 .dp-section{margin-bottom:22px}
 .dp-section h3{font-family:var(--font-serif);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--navy);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--line3)}
-.dp-section p{font-family:var(--font-serif);font-size:14px;line-height:1.65;color:var(--ink);margin-bottom:12px;text-wrap:pretty;white-space:pre-wrap}
-
-.ai-strip{border-top:1px solid var(--line);background:var(--surface2);flex-shrink:0;max-height:260px;display:flex;flex-direction:column}
-.ai-strip-head{display:flex;align-items:center;gap:6px;padding:10px 14px 8px;border-bottom:1px solid var(--line3)}
-.ai-strip-title{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--navy);font-family:var(--font-serif)}
-.ai-engine-badge{font-size:9.5px;padding:1px 6px;border-radius:999px;font-weight:700;letter-spacing:.04em}
-.ai-ollama{background:#dcfce7;color:#15803d}
-.ai-cloud{background:#eff6ff;color:#1d4ed8}
-.ai-strip-body{flex:1;overflow-y:auto;padding:12px 14px;font-size:13px;line-height:1.55;color:var(--ink);font-family:var(--font-serif);white-space:pre-wrap}
-.ai-strip-loading{display:flex;align-items:center;gap:8px;color:var(--ink3);font-size:12.5px;padding:12px 14px}
-.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--navy);animation:pulse 1.2s ease-in-out infinite}
-.ai-dot:nth-child(2){animation-delay:.2s}
-.ai-dot:nth-child(3){animation-delay:.4s}
-@keyframes pulse{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.dp-section p{font-family:var(--font-serif);font-size:14px;line-height:1.65;color:var(--ink);margin-bottom:12px;white-space:pre-wrap}
 
 .empty-state{padding:60px 20px;text-align:center;color:var(--ink3);font-size:13px}
-.loading-state{padding:40px 20px;text-align:center;color:var(--ink3);font-size:13px}
-.loading-state .ai-dot{display:inline-block;margin:0 2px}
 
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -227,19 +137,6 @@ const API = {
     if (!r.ok) throw new Error("Detay hatası: " + r.status);
     return r.json();
   },
-  summary: async (type, idx) => {
-    const r = await fetch(`/api/summary/${type}/${idx}`, { method: "POST" });
-    if (!r.ok) throw new Error("Özet hatası: " + r.status);
-    return r.json();
-  },
-  save: async (id) => {
-    const r = await fetch(`/api/save`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id }),
-    });
-    return r.json();
-  },
   categories: async () => {
     const r = await fetch("/api/categories");
     return r.json();
@@ -248,18 +145,8 @@ const API = {
 
 // ─── SVG ─────────────────────────────────────────────────────────────────
 const SVG = {
-  search: (p) => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...p}><circle cx="7" cy="7" r="4.5"/><path d="m12.5 12.5-2.5-2.5"/></svg>,
-  bookmark: (p) => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M4 2.5h8v11l-4-2.5-4 2.5v-11Z"/></svg>,
-  bookmarkOn: (p) => <svg viewBox="0 0 16 16" fill="currentColor" {...p}><path d="M4 2.5h8v11l-4-2.5-4 2.5v-11Z"/></svg>,
-  arrowL: (p) => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M10 3l-5 5 5 5"/></svg>,
-  download: (p) => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M8 2v8M5 7l3 3 3-3M3 13.5h10"/></svg>,
-  print: (p) => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M4 6V2.5h8V6M3 6h10a1 1 0 0 1 1 1v4h-2v2.5H4V11H2V7a1 1 0 0 1 1-1Z"/></svg>,
-  sparkle: (p) => <svg viewBox="0 0 16 16" fill="currentColor" {...p}><path d="M8 1.5l1.4 4.1L13.5 7l-4.1 1.4L8 12.5 6.6 8.4 2.5 7l4.1-1.4z"/></svg>,
-  copy: (p) => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="5" y="5" width="9" height="9" rx="1"/><path d="M11 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2"/></svg>,
-  filter: (p) => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M2.5 3.5h11l-4 5v4l-3 1.5v-5.5l-4-5Z"/></svg>,
-  layers: (p) => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M2 11l6 3 6-3M2 8l6 3 6-3M8 2 2 5l6 3 6-3-6-3Z"/></svg>,
-  bolt: (p) => <svg viewBox="0 0 16 16" fill="currentColor" {...p}><path d="M9 2L4 9h5l-2 5 7-8H9l1-4z" opacity=".9"/></svg>,
-  link: (p) => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M7 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2L8 4.3"/><path d="M9 6.5a3 3 0 0 0-4.2 0L2.5 8.8a3 3 0 0 0 4.2 4.2L8 11.7"/></svg>,
+  search: (p) => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" {...p}><circle cx="7" cy="7" r="4.5"/><path d="m12.5 12.5-2.5-2.5"/></svg>,
+  arrowL: (p) => <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" {...p}><path d="M10 3l-5 5 5 5"/></svg>,
 };
 
 function LogoMark() {
@@ -271,7 +158,7 @@ function LogoMark() {
 }
 
 // ─── Sidebar ──────────────────────────────────────────────────────────────
-function Sidebar({ activeNav, onNav, derinMode, onDerinMode, cats }) {
+function Sidebar({ activeNav, onNav, cats }) {
   return (
     <aside className="sidebar">
       <div className="sb-logo">
@@ -283,50 +170,12 @@ function Sidebar({ activeNav, onNav, derinMode, onDerinMode, cats }) {
         </div>
         <div className="sb-logo-sub">Hukuki Arama Motoru</div>
       </div>
-
-      <div className="sb-section">
-        <div className="sb-section-label">
-          <SVG.layers width="11" height="11" /> Derin Araştırma
-        </div>
-        <div className="derin-cards">
-          <button className={derinMode === "cok" ? "derin-card on" : "derin-card"} onClick={() => onDerinMode("cok")}>
-            <div className="derin-card-icon">🔍</div>
-            <div className="derin-card-label">Çok Boyutlu</div>
-          </button>
-          <button className={derinMode === "kron" ? "derin-card on" : "derin-card"} onClick={() => onDerinMode("kron")}>
-            <div className="derin-card-icon">📅</div>
-            <div className="derin-card-label">Kronolojik</div>
-          </button>
-        </div>
-      </div>
-
-      <nav className="sb-nav">
-        <div>
-          <div className="sb-nav-group-head"><SVG.search width="11" height="11" /> Arama</div>
-          {cats.map(c => (
-            <button key={c.id} className={activeNav === c.id ? "sb-nav-item on" : "sb-nav-item"} onClick={() => onNav(c.id)}>
-              <span style={{ fontSize: 14 }}>{c.icon}</span>
-              {c.label}
-              <span className="sb-nav-badge">{c.count}</span>
-            </button>
-          ))}
-        </div>
-      </nav>
-
-      <div className="sb-quick">
-        {cats.map(c => (
-          <button key={c.id} className="sb-qbtn" onClick={() => onNav(c.id)}>
-            <span style={{ fontSize: 13 }}>{c.icon}</span>
-            {c.label.replace(" (Özelge)", "")} Ara
-          </button>
-        ))}
-      </div>
     </aside>
   );
 }
 
 // ─── Top bar ──────────────────────────────────────────────────────────────
-function Topbar({ activeNav, cats, bm25, setBm25, aiOzet, setAiOzet, ollama, setOllama, kelimeFiltre, setKelimeFiltre }) {
+function Topbar({ activeNav, cats, bm25, setBm25 }) {
   const cat = cats.find(c => c.id === activeNav) || cats[0] || { icon: "⚖️", label: "Arama" };
   return (
     <header className="topbar">
@@ -335,266 +184,85 @@ function Topbar({ activeNav, cats, bm25, setBm25, aiOzet, setAiOzet, ollama, set
         <strong>{cat.label}</strong>
       </div>
       <div className="tb-chips">
-        <button className="tb-chip"><SVG.filter width="11" height="11" /> Filtreler</button>
-        <button className={kelimeFiltre ? "tb-chip on" : "tb-chip on-blue"} onClick={() => setKelimeFiltre(v => !v)}>
-          <SVG.search width="11" height="11" /> Kelime Filtresi
-        </button>
         <button className={bm25 ? "tb-chip on" : "tb-chip on-amber"} onClick={() => setBm25(v => !v)}>
           <span className="tb-chip-dot" style={{ background: bm25 ? "#fff" : "#d97706" }} />
           BM25 + Pinecone
         </button>
-        <button className={aiOzet ? "tb-chip on" : "tb-chip on-blue"} onClick={() => setAiOzet(v => !v)}>
-          <SVG.sparkle width="11" height="11" /> AI Özet
-        </button>
-        <button className={ollama ? "tb-chip on" : "tb-chip on-green"} onClick={() => setOllama(v => !v)}>
-          <SVG.bolt width="11" height="11" /> Ollama
-        </button>
       </div>
       <div className="tb-right">
-        <div className="tb-user">AV</div>
+        <div className="tb-user">GÖ</div>
       </div>
     </header>
   );
 }
 
 // ─── Home ─────────────────────────────────────────────────────────────────
-function Home({ onSearch, bm25, derinMode, cats }) {
+function Home({ onSearch, bm25 }) {
   const [q, setQ] = useState("");
   const submit = (e) => { e.preventDefault(); if (q.trim()) onSearch(q.trim()); };
   return (
     <div className="home">
       <div className="home-hero">
-        <div className="home-eyebrow">Hukuki Araştırma</div>
         <h1 className="home-title">Vergi <em>Özelge</em> ve İçtihat<br />Arama Motoru</h1>
-        <p className="home-sub">
-          {bm25 ? "BM25 + Pinecone semantik arama aktif" : "Kelime tabanlı arama aktif"} · {derinMode === "kron" ? "Kronolojik mod" : derinMode === "cok" ? "Çok boyutlu mod" : "Standart mod"}
-        </p>
+        <p className="home-sub">{bm25 ? "BM25 + Pinecone semantik arama aktif" : "Kelime tabanlı arama aktif"}</p>
         <form onSubmit={submit}>
           <div className="search-box">
-            <div className="search-box-inner">
-              <SVG.search width="18" height="18" />
-              <input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Özelge no, konu, mevzuat maddesi, anahtar kelime…" />
-            </div>
-            <div className="search-box-meta">
-              <span className={bm25 ? "search-engine-badge bm25" : "search-engine-badge"}>{bm25 ? "BM25" : "Kelime"}</span>
-            </div>
+            <input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Özelge no, konu, mevzuat, anahtar kelime…" />
             <button type="submit" className="search-box-btn"><SVG.search width="13" height="13" /> Ara</button>
           </div>
         </form>
-        <div className="search-hints">
-          {["KDV iadesi", "iştirak kazancı istisnası", "Ar-Ge indirimi", "transfer fiyatlandırması", "e-defter beratı"].map(h => (
-            <button key={h} className="search-hint-pill" onClick={() => onSearch(h)}>{h}</button>
-          ))}
-        </div>
-        <div className="home-cats">
-          {cats.map(c => (
-            <div key={c.id} className="cat-card">
-              <div className="cat-card-icon" style={{ background: c.bg, color: c.color }}>
-                <span style={{ fontSize: 16 }}>{c.icon}</span>
-              </div>
-              <div className="cat-card-label">{c.label}</div>
-              <div className="cat-card-count">{c.count} belge</div>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   );
 }
 
 // ─── Results ──────────────────────────────────────────────────────────────
-function Results({ query, items, loading, onSelect, selected, savedIds, onToggleSave, bm25, mode, onQueryChange }) {
-  const [q, setQ] = useState(query);
-  useEffect(() => { setQ(query); }, [query]);
-  const submit = (e) => { e.preventDefault(); if (q.trim() && q !== query) onQueryChange(q.trim()); };
-
+function Results({ query, items, loading, onSelect, selected }) {
   return (
     <div className="results">
       <div className="results-bar">
-        <div className="results-bar-q">
-          <form onSubmit={submit} style={{ flex: 1, display: "flex" }}>
-            <div className="results-q-input">
-              <SVG.search width="13" height="13" />
-              <input value={q} onChange={e => setQ(e.target.value)} spellCheck="false" />
-            </div>
-          </form>
-          <div className="results-count">
-            <strong>{loading ? "…" : items.length}</strong> sonuç · "{query}"
-          </div>
-        </div>
-        <div className="results-actions">
-          <span style={{ fontSize: 10.5, padding: "3px 8px", borderRadius: 999, background: "#fef3c7", color: "#92400e", fontWeight: 700 }}>{mode}</span>
-          <button className="rb-btn"><SVG.filter width="12" height="12" /> Sırala</button>
-          <button className="rb-btn"><SVG.download width="12" height="12" /> Dışa Aktar</button>
+        <div className="results-count">
+          <strong>{loading ? "…" : items.length}</strong> sonuç · "{query}"
         </div>
       </div>
       <div className="rlist">
-        {loading && (
-          <div className="loading-state">
-            <span className="ai-dot" /><span className="ai-dot" /><span className="ai-dot" /><br />
-            Aranıyor…
-          </div>
-        )}
-        {!loading && items.length === 0 && (
-          <div className="empty-state">Bu sorguya uygun sonuç bulunamadı.</div>
-        )}
+        {loading && <div className="empty-state">Aranıyor…</div>}
+        {!loading && items.length === 0 && <div className="empty-state">Sonuç bulunamadı.</div>}
         {!loading && items.map((item, i) => (
-          <ResultItem key={item.id} item={item} rank={i + 1}
-            active={selected?.id === item.id}
-            saved={savedIds.includes(item.id)}
-            onOpen={() => onSelect(item)}
-            onToggleSave={() => onToggleSave(item)} />
+          <div key={item.id} className={selected?.id === item.id ? "ritem active" : "ritem"} onClick={() => onSelect(item)}>
+            <div style={{padding:"14px 14px 14px 16px"}}><span style={{fontSize:"10px",color:"var(--ink3)"}}>{i+1}</span></div>
+            <div className="ritem-body">
+              <span className={`ritem-badge ${item.badge}`}>{item.type}</span>
+              <span style={{fontSize:"11px",color:"var(--ink3)"}}>{item.tarih}</span>
+              <div className="ritem-title">{item.baslik}</div>
+              <div className="ritem-snippet" dangerouslySetInnerHTML={{ __html: item.snippet }} />
+            </div>
+          </div>
         ))}
       </div>
     </div>
   );
 }
 
-function ResultItem({ item, rank, active, saved, onOpen, onToggleSave }) {
-  const Bm = saved ? SVG.bookmarkOn : SVG.bookmark;
-  return (
-    <div className={active ? "ritem active" : "ritem"} onClick={onOpen}>
-      <div className="ritem-left">
-        <span className="ritem-rank">#{rank}</span>
-        <span className="ritem-score">{item.score}</span>
-      </div>
-      <div className="ritem-body">
-        <div className="ritem-meta">
-          <span className={`ritem-badge ${item.badge}`}>{item.type}</span>
-          <span className="ritem-date">{item.tarih}</span>
-          <span className="ritem-source">{item.source}</span>
-        </div>
-        <div className="ritem-title">{item.baslik}</div>
-        <div className="ritem-snippet" dangerouslySetInnerHTML={{ __html: item.snippet }} />
-        <div className="ritem-tags">
-          {(item.mevzuat || []).map(m => (
-            <span key={m} className="ritem-tag" style={{ fontFamily: "var(--font-mono)", fontSize: 10.5 }}>{m}</span>
-          ))}
-          {(item.etiketler || []).slice(0, 3).map(t => <span key={t} className="ritem-tag">{t}</span>)}
-        </div>
-      </div>
-      <div className="ritem-right" onClick={e => e.stopPropagation()}>
-        <button className={saved ? "ibtn on" : "ibtn"} onClick={onToggleSave}>
-          <Bm width="14" height="14" />
-        </button>
-      </div>
-    </div>
-  );
-}
-
 // ─── Detail ───────────────────────────────────────────────────────────────
-function Detail({ item, aiOzet, ollama, onClose, saved, onToggleSave }) {
-  const [detail, setDetail] = useState(null);
-  const [aiSummary, setAiSummary] = useState(null);
-  const [aiLoading, setAiLoading] = useState(false);
-
-  useEffect(() => {
-    if (!item) return;
-    setDetail(null);
-    setAiSummary(null);
-    // Fetch full detail
-    const [type, idx] = item.id.split("-");
-    if (type === "ozelge") {
-      API.detail(type, idx).then(setDetail).catch(e => console.error(e));
-    } else {
-      // Danıştay & academic: use existing item data
-      setDetail(item);
-    }
-  }, [item?.id]);
-
-  useEffect(() => {
-    if (!detail || !aiOzet) return;
-    const [type, idx] = item.id.split("-");
-    if (type !== "ozelge") return;
-    setAiLoading(true);
-    API.summary(type, idx)
-      .then(r => setAiSummary(r.ozet))
-      .catch(e => setAiSummary("Özet oluşturulamadı: " + e.message))
-      .finally(() => setAiLoading(false));
-  }, [detail?.id, aiOzet]);
-
+function Detail({ item, onClose }) {
   if (!item) return null;
-  const Bm = saved ? SVG.bookmarkOn : SVG.bookmark;
-  const d = detail || item;
-
   return (
     <aside className="detail-panel">
-      <div className="dp-toolbar">
-        <button className="dp-back" onClick={onClose}>
+      <div style={{padding:"10px 14px",borderBottom:"1px solid var(--line)"}}>
+        <button style={{background:"transparent",border:0,color:"var(--ink2)",cursor:"pointer"}} onClick={onClose}>
           <SVG.arrowL width="13" height="13" /> Listeye dön
         </button>
-        <div className="dp-acts">
-          <button className="dpbtn" onClick={onToggleSave}>
-            <Bm width="12" height="12" /> {saved ? "Kayıtlı" : "Kaydet"}
-          </button>
-          <button className="dpbtn"><SVG.print width="12" height="12" /></button>
-          <button className="dpbtn"><SVG.download width="12" height="12" /></button>
-          {aiOzet && <button className="dpbtn primary"><SVG.sparkle width="12" height="12" /> AI Özet</button>}
-        </div>
       </div>
-
       <div className="dp-scroll">
-        <div className="dp-dmeta">
-          <span className={`ritem-badge ${d.badge}`}>{d.type}</span>
-          <span>{d.source}</span>
-          <span>·</span>
-          <time>{d.tarih}</time>
-        </div>
-        <h1 className="dp-title">{d.baslik}</h1>
-        {d.no && (
-          <div className="dp-no">
-            <span style={{ fontSize: 9.5, textTransform: "uppercase", letterSpacing: ".05em", color: "var(--ink3)" }}>Sayı</span>
-            <code>{d.no}</code>
-            <button style={{ border: 0, background: "transparent", color: "var(--ink3)", cursor: "pointer", padding: 2 }} onClick={() => navigator.clipboard.writeText(d.no)}>
-              <SVG.copy width="11" height="11" />
-            </button>
-          </div>
-        )}
-        {(d.mevzuat || []).length > 0 && (
-          <div className="dp-mev">
-            <div className="dp-mev-lbl">Mevzuat Dayanağı</div>
-            <div className="dp-mev-items">
-              {d.mevzuat.map(m => (
-                <a key={m} className="mev-pill" href="#"><SVG.link width="9" height="9" /> {m}</a>
-              ))}
-            </div>
-          </div>
-        )}
-        {d.soru && (
-          <div className="dp-section">
-            <h3>İlgi Yazı / Talep Konusu</h3>
-            <p>{d.soru}</p>
-          </div>
-        )}
-        {d.cevap && (
+        <h1 className="dp-title">{item.baslik}</h1>
+        {item.cevap && (
           <div className="dp-section">
             <h3>İdare Görüşü</h3>
-            {d.cevap.split("\n\n").map((p, i) => <p key={i}>{p}</p>)}
+            {item.cevap.split("\n\n").map((p, i) => <p key={i}>{p}</p>)}
           </div>
         )}
       </div>
-
-      {aiOzet && (
-        <div className="ai-strip">
-          <div className="ai-strip-head">
-            <div className="ai-strip-title">
-              <SVG.sparkle width="13" height="13" style={{ color: "var(--gold)" }} />
-              Yapay Zeka Özeti
-            </div>
-            <span className={ollama ? "ai-engine-badge ai-ollama" : "ai-engine-badge ai-cloud"}>
-              {ollama ? "Ollama (yerel)" : "Cloud AI"}
-            </span>
-          </div>
-          {aiLoading ? (
-            <div className="ai-strip-loading">
-              <div className="ai-dot" /><div className="ai-dot" /><div className="ai-dot" />
-              <span>Özet hazırlanıyor…</span>
-            </div>
-          ) : (
-            <div className="ai-strip-body">{aiSummary || "Henüz özet yok."}</div>
-          )}
-        </div>
-      )}
     </aside>
   );
 }
@@ -603,22 +271,13 @@ function Detail({ item, aiOzet, ollama, onClose, saved, onToggleSave }) {
 function App() {
   const [cats, setCats] = useState([
     { id: "ozelge", label: "İçtihat (Özelge)", icon: "⚖️", color: "#1e4b87", bg: "#eef4fb", count: "—" },
-    { id: "danistay", label: "Danıştay VDDK", icon: "🏛️", color: "#5a2d8a", bg: "#f0e9f7", count: "—" },
-    { id: "mevzuat", label: "Mevzuat", icon: "📋", color: "#1d6f3a", bg: "#e8f4ec", count: "—" },
-    { id: "akademik", label: "Akademik", icon: "🎓", color: "#8a4318", bg: "#fbecde", count: "—" },
   ]);
   const [activeNav, setActiveNav] = useState("ozelge");
-  const [derinMode, setDerinMode] = useState(null);
   const [query, setQuery] = useState(null);
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [mode, setMode] = useState("");
   const [selected, setSelected] = useState(null);
-  const [savedIds, setSavedIds] = useState([]);
   const [bm25, setBm25] = useState(true);
-  const [aiOzet, setAiOzet] = useState(true);
-  const [ollama, setOllama] = useState(false);
-  const [kelimeFiltre, setKelimeFiltre] = useState(false);
 
   useEffect(() => {
     API.categories().then(setCats).catch(e => console.error(e));
@@ -629,63 +288,29 @@ function App() {
     setSelected(null);
     setLoading(true);
     API.search(q, activeNav, bm25)
-      .then(r => { setItems(r.results || []); setMode(r.mode || ""); })
-      .catch(e => { console.error(e); setItems([]); setMode("Hata"); })
+      .then(r => { setItems(r.results || []); })
+      .catch(e => { console.error(e); setItems([]); })
       .finally(() => setLoading(false));
   }, [activeNav, bm25]);
 
-  // Re-run search when category or BM25 toggle changes
   useEffect(() => {
     if (query) doSearch(query);
     // eslint-disable-next-line
   }, [activeNav, bm25]);
 
-  const toggleSave = (item) => {
-    API.save(item.id).then(r => {
-      setSavedIds(ids => r.saved ? [...new Set([...ids, item.id])] : ids.filter(x => x !== item.id));
-    });
-  };
-
   return (
     <div className="app">
-      <Sidebar
-        activeNav={activeNav}
-        onNav={id => { setActiveNav(id); setQuery(null); setSelected(null); setItems([]); }}
-        derinMode={derinMode}
-        onDerinMode={m => setDerinMode(d => d === m ? null : m)}
-        cats={cats}
-      />
+      <Sidebar activeNav={activeNav} onNav={id => { setActiveNav(id); setQuery(null); setSelected(null); setItems([]); }} cats={cats} />
       <div className="main">
-        <Topbar
-          activeNav={activeNav} cats={cats}
-          bm25={bm25} setBm25={setBm25}
-          aiOzet={aiOzet} setAiOzet={setAiOzet}
-          ollama={ollama} setOllama={setOllama}
-          kelimeFiltre={kelimeFiltre} setKelimeFiltre={setKelimeFiltre}
-        />
+        <Topbar activeNav={activeNav} cats={cats} bm25={bm25} setBm25={setBm25} />
         <div className="content">
           <div className="search-col">
             {!query
-              ? <Home onSearch={doSearch} bm25={bm25} derinMode={derinMode} cats={cats} />
-              : <Results
-                  query={query} items={items} loading={loading} mode={mode}
-                  selected={selected} onSelect={setSelected}
-                  savedIds={savedIds} onToggleSave={toggleSave}
-                  bm25={bm25}
-                  onQueryChange={doSearch}
-                />
+              ? <Home onSearch={doSearch} bm25={bm25} />
+              : <Results query={query} items={items} loading={loading} selected={selected} onSelect={setSelected} />
             }
           </div>
-          {selected && (
-            <Detail
-              item={selected}
-              aiOzet={aiOzet}
-              ollama={ollama}
-              onClose={() => setSelected(null)}
-              saved={savedIds.includes(selected.id)}
-              onToggleSave={() => toggleSave(selected)}
-            />
-          )}
+          {selected && <Detail item={selected} onClose={() => setSelected(null)} />}
         </div>
       </div>
     </div>
